@@ -84,10 +84,10 @@ Place the original project files in the following locations. The source notebook
 Insurance-Claims-Severity-Analytics/
 │
 ├── README.md
-├── requirements.txt
+|
 ├── environment.yml
-├── .gitignore
-├── .env.example
+|
+|
 │
 ├── notebooks/
 │   ├── insurance.ipynb
@@ -99,13 +99,9 @@ Insurance-Claims-Severity-Analytics/
 ├── powerbi/
 │   └── insuranceAnalytics.pbix
 │
-├── data/
-│   └── README.md
+├── train.csv
 │
-├── docs/
-│   ├── architecture.md
-│   ├── model-validation.md
-│   └── sql-powerbi-integration.md
+│   
 │
 └── screenshots/
     └── README.md
@@ -257,7 +253,6 @@ The report covers the following analytical areas:
 3. **Reporting delay:** claim counts and claim severity by reporting-delay category, including flagged negative delays.
 4. **Claimant segments:** claim volume and severity by age, wage and employment segments.
 5. **Model performance:** Gamma GLM versus XGBoost using claim-level predictions and segment-level metrics.
-6. **Data quality:** missing values, duplicates and invalid/flagged records.
 
 The updated claim-level validation view used for the model comparison contains these fields:
 
@@ -280,16 +275,6 @@ jupyter lab
 
 Choose the `Python (insurance-shap)` kernel in Jupyter before running the notebooks.
 
-### Option B — pip
-
-```bash
-python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-
-pip install -r requirements.txt
-```
-
 For SQL Server connectivity, install the Microsoft ODBC Driver 17 for SQL Server on the machine and ensure that the driver name in the connection configuration matches the locally installed driver.
 
 ### Lock the environment used for the final run
@@ -302,15 +287,9 @@ conda env export --no-builds > environment-lock.yml
 
 Review the exported file before committing it. This captures the package versions from the working environment and is more reliable than relying on unpinned package names.
 
-## Database configuration
-
-Copy `.env.example` to `.env` and fill in the connection details for your own SQL Server instance. Do not commit `.env`.
-
-The exact SQLAlchemy connection string depends on whether Windows Integrated Authentication or SQL Server authentication is used. Configure the same database (`InsuranceClaimsAnalytics`) and installed ODBC driver used by the notebooks.
-
 ## Reproducing the project
 
-1. Obtain the source dataset from the source location documented in `data/README.md` and place it in the expected local input location. Do not commit restricted or unnecessarily large raw data files.
+1. Obtain the source dataset from the source location documented in `train.csv` and place it in the expected local input location. Do not commit restricted or unnecessarily large raw data files.
 2. Create the SQL Server database and run the SQL script in `sql/insured.sql` in the intended order.
 3. Confirm the `stg`, `core`, `analytics` and `ml` schemas and required views exist.
 4. Create and activate the dedicated Python environment. Select it as the Jupyter kernel.
@@ -320,14 +299,6 @@ The exact SQLAlchemy connection string depends on whether Windows Integrated Aut
 8. Persist the model predictions and segment metrics to SQL Server using SQLAlchemy.
 9. Open `powerbi/insuranceAnalytics.pbix`, configure the SQL Server connection and refresh the imported views.
 10. Reconcile the Power BI results with SQL and Python outputs.
-
-## Repository hygiene and large files
-
-- Keep credentials, `.env` files, database backups and private connection details out of Git.
-- Do not upload the raw claims dataset unless its terms permit redistribution.
-- Power BI `.pbix` files and Jupyter notebooks can be large. If the PBIX exceeds GitHub's regular file-size guidance, use Git LFS or provide a separate approved download location.
-- Add dashboard screenshots to `screenshots/` to make the repository easier to review without opening Power BI Desktop.
-- Remove notebook outputs containing sensitive records, credentials or personally identifiable information before publishing.
 
 ## Skills demonstrated
 
